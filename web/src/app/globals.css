@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space), var(--font-inter), ui-sans-serif, sans-serif;
+
+  --color-ink: #3a1530;
+  --color-ink-soft: #4a2a40;
+  --color-muted: #6e5a66;
+  --color-line: #e8ded8;
+  --color-canvas: #f6efe9;
+
+  --color-brand-50: #fbeff4;
+  --color-brand-100: #f5dce7;
+  --color-brand-200: #ebb8cf;
+  --color-brand-500: #a8306b;
+  --color-brand-600: #8e1b55;
+  --color-brand-700: #731444;
+
+  --color-accent: #8a5f1a;
+  --color-warn: #e8a317;
+  --color-danger: #d93f4c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-white text-ink antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+/* Form controls share one look. Kept in the components layer so utilities such as w-auto can override it. */
+@layer components {
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm text-ink outline-none transition placeholder:text-muted/70 focus:border-brand-500 focus:ring-2 focus:ring-brand-100;
+  }
+}
